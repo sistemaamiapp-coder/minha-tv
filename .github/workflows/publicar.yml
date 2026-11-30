@@ -1,0 +1,85 @@
+name: Publicar Minha TV
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Validar player e playlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+
+          const html = fs.readFileSync('index.html', 'utf8');
+          const playlist = fs.readFileSync('canais.m3u', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+            .map((match) => match[1])
+            .filter((source) => source.trim());
+
+          assert.ok(html.includes('id="playerDialog"'), 'Player não encontrado.');
+          assert.ok(scripts.length > 0, 'JavaScript do player não encontrado.');
+          scripts.forEach((source, index) => new vm.Script(source, { filename: `player-${index}.js` }));
+          assert.match(playlist, /^#EXTM3U/im, 'Cabeçalho M3U ausente.');
+
+          const channelIds = [...playlist.matchAll(/^https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})\s*$/gm)]
+            .map((match) => match[1]);
+          assert.ok(channelIds.length > 0, 'Nenhum canal oficial encontrado.');
+          assert.equal(new Set(channelIds).size, channelIds.length, 'Há canais duplicados.');
+          NODE
+
+  construir:
+    if: github.event_name != 'pull_request'
+    needs: validar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Enviar artefato do site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+  publicar:
+    if: github.event_name != 'pull_request'
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

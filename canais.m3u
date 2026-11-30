@@ -1,0 +1,38 @@
+#EXTM3U
+# Lista inicial do Minha TV com canais oficiais, públicos e gratuitos.
+# As URLs abaixo apontam para os perfis oficiais das emissoras no YouTube.
+# O player incorpora a transmissão oficial quando a emissora está ao vivo.
+# Fora do horário de programação, o YouTube pode informar que não há live.
+# Não inclua canais pagos ou retransmissões sem autorização dos detentores dos direitos.
+#
+# TV Câmara: https://www.camara.leg.br/tv
+#EXTINF:-1 tvg-id="tv-camara" tvg-name="TV Câmara" group-title="Jornalismo oficial",TV Câmara
+https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA
+#
+# TV Senado: https://www12.senado.leg.br/tv/
+#EXTINF:-1 tvg-id="tv-senado" tvg-name="TV Senado" group-title="Jornalismo oficial",TV Senado
+https://www.youtube.com/channel/UCLgti7NuK0RuW9wty-fxPjQ
+#
+# TV Brasil / EBC: https://tvbrasil.ebc.com.br/
+#EXTINF:-1 tvg-id="tv-brasil" tvg-name="TV Brasil" group-title="Jornalismo oficial",TV Brasil
+https://www.youtube.com/channel/UCSv9d0kQegylHWpP83jWSQg
+#
+# Rádio e TV Justiça: perfil oficial no YouTube
+#EXTINF:-1 tvg-id="tv-justica" tvg-name="TV Justiça" group-title="Jornalismo oficial",TV Justiça
+https://www.youtube.com/channel/UC0qlZ5jxxueKNzUERcrllNw
+#
+# TV Cultura: https://tvcultura.com.br/
+#EXTINF:-1 tvg-id="tv-cultura" tvg-name="TV Cultura" group-title="Cultura",TV Cultura
+https://www.youtube.com/channel/UCjOJvvYe6tyEHY21OD33h8A
+#
+# TV Escola: https://tvescola.org.br/
+#EXTINF:-1 tvg-id="tv-escola" tvg-name="TV Escola" group-title="Educação",TV Escola
+https://www.youtube.com/channel/UCXo2rqv4LNLnwX11kfYsoig
+#
+# Canal Saúde / Fiocruz: https://canalsaude.fiocruz.br/
+#EXTINF:-1 tvg-id="canal-saude" tvg-name="Canal Saúde" group-title="Saúde",Canal Saúde
+https://www.youtube.com/channel/UC0Q3GfF9amdyyjTA9DpTnyw
+#
+# NASA: https://www.nasa.gov/live/
+#EXTINF:-1 tvg-id="nasa" tvg-name="NASA" group-title="Ciência",NASA
+https://www.youtube.com/channel/UCLA_DiR1FfKNvjuUpBHmylQ
